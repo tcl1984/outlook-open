@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>開啟 Outlook</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0 auto;max-width:480px;padding:48px 20px;font:18px/1.6 system-ui,"PingFang TC",sans-serif;text-align:center}
+a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:10px;background:#0f5cc0;color:#fff;text-decoration:none;font-weight:600}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<p id="msg">沒有可以開啟的信件。</p>
+<a id="go" hidden>用 Outlook App 開信</a>
+<script>
+// 網址格式：這個網頁#信件編號。編號在 # 後面，不會送到網頁主機；這裡只轉跳，不儲存、不傳送。
+function run(){
+  const id=location.hash.slice(1);
+  const ok=/^[A-Za-z0-9_%=-]{20,600}$/.test(id);
+  const go=document.getElementById('go');
+  go.hidden=!ok;
+  document.getElementById('msg').textContent=ok?'正在開啟 Outlook，沒有反應請按下面的按鈕。':'沒有可以開啟的信件。';
+  if(!ok)return;
+  const url='ms-outlook://emails/message/open?restID='+id;
+  go.href=url;
+  location.replace(url);
+}
+addEventListener('hashchange',run);
+run();
+</script>
+</body>
+</html>
